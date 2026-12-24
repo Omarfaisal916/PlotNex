@@ -65,6 +65,18 @@ h1,h2,h3,.brand-lockup b,.landing-title,.info-card .big{font-family:'Source Seri
 [data-testid="stFileUploaderDropzone"]{background:#fff;border:2px dashed var(--navy);}
 .pro-card{background:linear-gradient(135deg,#FBD3E0,#F4A6C0);border:2px solid #C2557E;border-radius:6px;padding:1rem 1.2rem;color:#4A0F26;box-shadow:0 8px 24px rgba(194,85,126,.35);}
 .pro-card .big{font-size:1.65rem;font-weight:700;}
+@media(max-width:640px){
+.block-container{padding:.8rem .8rem 2rem;}
+[data-testid="stHorizontalBlock"]:has(.st-key-topnav_home){flex-direction:row!important;flex-wrap:wrap!important;gap:.4rem!important;}
+[data-testid="stHorizontalBlock"]:has(.st-key-topnav_home)>div{min-width:0!important;flex:1 1 30%!important;width:auto!important;}
+[data-testid="stHorizontalBlock"]:has(.st-key-topnav_home)>div:first-child{flex-basis:100%!important;}
+[data-testid="stHorizontalBlock"]:has(.st-key-topnav_home) button{min-height:2.3rem;padding:.2rem .3rem;}
+[data-testid="stHorizontalBlock"]:has(.st-key-topnav_home) button p{font-size:.75rem;line-height:1.15;}
+.landing-hero{padding:1.2rem;gap:1rem;}
+.landing-side-art,.landing-copy{flex-basis:100%;}
+.landing-title{font-size:2.1rem;}
+.hero h1{font-size:1.6rem;}
+}
 </style>
     """,
     unsafe_allow_html=True,
@@ -106,8 +118,12 @@ def figure_to_pdf(fig):
             labelled = labelled or bool(trace.name)
     if fig.layout.xaxis.type == "log":
         ax.set_xscale("log")
+        ax.xaxis.set_major_formatter("{x:g}")  # plain numbers, no mathtext
+        ax.xaxis.set_minor_formatter("")
     if fig.layout.yaxis.type == "log":
         ax.set_yscale("log")
+        ax.yaxis.set_major_formatter("{x:g}")  # plain numbers, no mathtext
+        ax.yaxis.set_minor_formatter("")
     ax.set_title(fig.layout.title.text or "PLOTNEX graph")
     ax.set_xlabel(fig.layout.xaxis.title.text or "")
     ax.set_ylabel(fig.layout.yaxis.title.text or "")
@@ -140,11 +156,11 @@ PARAMETER_INFO = {
 # ----------------------------- EDIT: YOUR GROUP -----------------------------
 # Put photos and the background picture in an "assets" folder beside app.py.
 TEAM = [
-    {"name": "Member 1", "role": "Project leader", "photo": "member1.jpg"},
-    {"name": "Member 2", "role": "Developer", "photo": "member2.jpg"},
-    {"name": "Member 3", "role": "Data and research", "photo": "member3.jpg"},
-    {"name": "Member 4", "role": "Designer and testing", "photo": "member4.jpg"},
-    {"name": "Supervisor name", "role": "Project supervisor", "photo": "supervisor.jpg"},
+    {"name": "OMAR FAISAL", "role": "DEVELOPER", "photo": "member1.jpg"},
+    {"name": "HASIFF AMSYAR", "role": "DEVELOPER", "photo": "member2.jpg"},
+    {"name": "ALIFF DARWIS", "role": "DEVELOPER", "photo": "member3.jpg"},
+    {"name": "AMMAR ZHAFRI", "role": "DEVELOPER", "photo": "member4.jpg"},
+    {"name": "DR. NAZIRUL NAZRIN", "role": "Project Supervisor", "photo": "supervisor.jpg"},
 ]
 CREDITS_BACKGROUND = "credits_bg.jpg"
 
