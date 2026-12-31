@@ -329,7 +329,7 @@ brand_col, *nav_cols = st.columns([1.9, .8, 1.3, 1.3, 1.1, 1.1, .9], vertical_al
 with brand_col:
     logo_file = data_uri("logo.png")
     st.markdown(
-        f"<div class='brand-lockup'><img src='{logo_file or LOGO}' alt='Logo'><span><b>PLOTNEX</b><small>RADIATION SHIELDING </small></span></div>",
+        f"<div class='brand-lockup'><img src='{logo_file or LOGO}' alt='Logo'><span><b>PLOTNEX</b><small>RADIATION SHIELDING LAB</small></span></div>",
         unsafe_allow_html=True,
     )
 for col, (page_name, _) in zip(nav_cols, PAGES[:5]):
@@ -881,6 +881,7 @@ elif page == "Plans":
             "<div class='pro-card'><div>💎 PRO</div><div class='big'>Coming soon</div><div>Extra features will be listed here.</div></div>",
             unsafe_allow_html=True,
         )
+        st.link_button("Subscribe RM10/bulan", "https://buy.stripe.com/test_4gM6oGdNTdNh8oe6pN0Ny00")
 
 # ----------------------------- CREDITS -----------------------------
 elif page == "Credits":
