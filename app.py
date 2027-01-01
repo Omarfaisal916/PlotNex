@@ -362,7 +362,7 @@ if page == "Home":
         """
         <div class="landing-hero">
           <div class="landing-copy">
-            <span class="landing-kicker">SCIENCE · MATERIALS · RADIATION</span>
+            <span class="landing-kicker">ATTENUATE · SHIELD · RADIANT </span>
             <div class="landing-title">EXPLORE.<br>COMPARE.<br>UNDERSTAND.</div>
             <div class="landing-subtitle">Radiation shielding analysis, made clearer.</div>
             <div class="landing-description">
