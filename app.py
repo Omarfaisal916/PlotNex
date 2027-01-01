@@ -17,7 +17,7 @@ APP_DIR = Path(__file__).resolve().parent
 DEFAULT_WORKBOOK = APP_DIR / "glass_data.xlsx"
 
 st.set_page_config(
-    page_title="PLOTNEX | Radiation Shielding",
+    page_title="Plotnex - Radiation Shielding Analysis",
     page_icon="🔬",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -116,7 +116,7 @@ def figure_to_pdf(fig):
             line_color = getattr(trace.line, "color", None) if getattr(trace, "line", None) else None
             ax.plot(list(trace.x), list(trace.y), style, color=line_color or color, label=trace.name, markersize=4)
             labelled = labelled or bool(trace.name)
-    if fig.layout.xaxis.type == "log":
+    if fig.layout.xaxis.type == "log" and fig.data[0].type != "heatmap":
         ax.set_xscale("log")
         ax.xaxis.set_major_formatter("{x:g}")  # plain numbers, no mathtext
         ax.xaxis.set_minor_formatter("")
@@ -867,7 +867,7 @@ elif page == "Learn & Help":
     with st.expander("Why are some values missing?"):
         st.write("The table and graph display numeric values available in the selected worksheet. Blank or non-numeric cells are excluded from plotting.")
     with st.expander("Can I export my graph?"):
-        st.write("You can use Plotly's chart toolbar to save the displayed graph as an image. Data Explorer provides CSV export.")
+        st.write('Click "Download graph (PDF)" below a graph. Data Explorer provides CSV export.')
 
 # ----------------------------- PLANS -----------------------------
 elif page == "Plans":
@@ -880,7 +880,7 @@ elif page == "Plans":
             "<div class='pro-card'><div>💎 PRO</div><div class='big'>Coming soon</div><div>Extra features will be listed here.</div></div>",
             unsafe_allow_html=True,
         )
-        st.link_button("Subscribe RM10/bulan", "https://buy.stripe.com/test_4gM6oGdNTdNh8oe6pN0Ny00")
+        st.link_button("Subscribe RM10/bulan (demo, test mode)", "https://buy.stripe.com/test_4gM6oGdNTdNh8oe6pN0Ny00")
 
 # ----------------------------- CREDITS -----------------------------
 elif page == "Credits":
