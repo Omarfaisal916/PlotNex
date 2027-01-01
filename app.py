@@ -329,7 +329,7 @@ brand_col, *nav_cols = st.columns([1.9, .8, 1.3, 1.3, 1.1, 1.1, .9], vertical_al
 with brand_col:
     logo_file = data_uri("logo.png")
     st.markdown(
-        f"<div class='brand-lockup'><img src='{logo_file or LOGO}' alt='Logo'><span><b>PLOTNEX</b><small>RADIATION SHIELDING LAB</small></span></div>",
+        f"<div class='brand-lockup'><img src='{logo_file or LOGO}' alt='Logo'><span><b>PLOTNEX</b><small>RADIATION SHIELDING </small></span></div>",
         unsafe_allow_html=True,
     )
 for col, (page_name, _) in zip(nav_cols, PAGES[:5]):
